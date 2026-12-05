@@ -4,6 +4,27 @@ version = "0.1.0"
 edition = "2024"
 rust-version = "1.95"
 license = "MIT OR Apache-2.0"
+description = "Engine-agnostic utility AI (Infinite Axis Utility System) for game NPCs, with response curves, compensation, inertia, cooldowns, data-driven definitions and decision traces."
+authors = ["Charlie Ryan"]
+repository = "https://github.com/pirchh/considerate"
+documentation = "https://docs.rs/considerate"
+readme = "README.md"
+keywords = ["utility-ai", "ai", "gamedev", "npc", "decision-making"]
+categories = ["game-development", "algorithms", "simulation"]
+include = [
+    "/src",
+    "/examples",
+    "/benches",
+    "/tests",
+    "/README.md",
+    "/CHANGELOG.md",
+    "/LICENSE-MIT",
+    "/LICENSE-APACHE",
+]
+
+[package.metadata.docs.rs]
+all-features = true
+rustdoc-args = ["--cfg", "docsrs"]
 
 [features]
 default = ["rand"]
@@ -23,3 +44,19 @@ ron = "0.12"
 serde_json = "1"
 proptest = "1"
 criterion = "0.8"
+
+[[example]]
+name = "data_driven"
+required-features = ["serde"]
+
+[[example]]
+name = "bevy_headless"
+required-features = ["bevy"]
+
+[[example]]
+name = "curve_gallery"
+
+[[bench]]
+name = "agents"
+required-features = ["rand"]
+harness = false

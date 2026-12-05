@@ -1,0 +1,55 @@
+// Survival NPC brain, loaded by `cargo run --example data_driven --features serde`.
+//
+// Every input is normalized to [0, 1] by the game code:
+//   hunger, thirst, fatigue  0 = satisfied, 1 = desperate
+//   threat                   0 = no threat in sight, 1 = threat adjacent
+//   food_nearby, water_nearby  1 = right here, 0 = nowhere in range
+//
+// Edit this file while the example runs: it reloads on change.
+(
+    selection: HighestScore,
+    compensation: Iaus,
+    min_score: 0.05,
+    fallback: Some("wander"),
+    actions: [
+        (
+            name: "flee",
+            weight: 3.0,
+            considerations: [
+                (input: "threat", curve: SmoothStep(edge0: 0.3, edge1: 0.8)),
+            ],
+        ),
+        (
+            name: "eat",
+            inertia: 0.25,
+            cooldown: 4.0,
+            considerations: [
+                (input: "hunger", curve: Logistic(slope: 10.0, x_shift: 0.5)),
+                (input: "food_nearby", curve: Polynomial(exponent: 0.5)),
+                (name: "safe", input: "threat", curve: Linear(slope: -1.0, y_shift: 1.0)),
+            ],
+        ),
+        (
+            name: "drink",
+            inertia: 0.25,
+            cooldown: 4.0,
+            considerations: [
+                (input: "thirst", curve: Logistic(slope: 12.0, x_shift: 0.45)),
+                (input: "water_nearby", curve: Polynomial(exponent: 0.5)),
+                (name: "safe", input: "threat", curve: Linear(slope: -1.0, y_shift: 1.0)),
+            ],
+        ),
+        (
+            name: "sleep",
+            inertia: 0.3,
+            considerations: [
+                (input: "fatigue", curve: Piecewise(points: [(0.0, 0.0), (0.6, 0.2), (0.85, 1.0)])),
+                (name: "no threat", input: "threat", curve: Step(threshold: 0.2, low: 1.0, high: 0.0)),
+            ],
+        ),
+        (
+            name: "wander",
+            weight: 0.1,
+        ),
+    ],
+)
