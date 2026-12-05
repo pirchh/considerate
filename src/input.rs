@@ -56,7 +56,7 @@ pub type SharedInput<C> = Arc<dyn Input<C>>;
 /// A name → input lookup table, used to build reasoners from data.
 ///
 /// Register each input once in code; designers then refer to it by name in
-/// RON/JSON definitions (see [`ReasonerDef`](crate::data::ReasonerDef), behind
+/// RON/JSON definitions (see `data::ReasonerDef`, behind
 /// the `serde` feature).
 ///
 /// ```

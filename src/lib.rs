@@ -66,8 +66,8 @@
 //! | feature | default | what it enables |
 //! |---------|---------|-----------------|
 //! | `rand`  | yes     | weighted-random [`Selection`] strategies (seeded, deterministic) |
-//! | `serde` | no      | `Serialize`/`Deserialize` for curves, traces, settings and the [`data`] module |
-//! | `bevy`  | no      | the [`bevy`](crate::bevy) module: `Brain` component, plugin, `ChosenAction`, `ActionChanged` |
+//! | `serde` | no      | `Serialize`/`Deserialize` for curves, traces, settings and the `data` module |
+//! | `bevy`  | no      | the `bevy` module: `Brain` component, plugin, `ChosenAction`, `ActionChanged` |
 
 #![cfg_attr(docsrs, feature(doc_cfg))]
 #![warn(missing_docs)]
@@ -101,3 +101,8 @@ pub use reasoner::{Decision, Reasoner, ReasonerBuilder};
 pub use selection::Selection;
 pub use state::{DEFAULT_SEED, ReasonerState};
 pub use trace::{ActionStatus, ActionTrace, ConsiderationTrace, DecisionTrace};
+
+// Compile and run the README's Rust examples as doctests.
+#[cfg(doctest)]
+#[doc = include_str!("../README.md")]
+struct ReadmeDoctests;
